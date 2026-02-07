@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RecycleSmartApp.Views.ClassificationPage"
+             BackgroundColor="{StaticResource BackgroundWhite}">
+    <StackLayout Padding="20" Spacing="20">
+        <Label Text="Classify Waste"
+               FontSize="24"
+               FontFamily="OpenSansSemibold"
+               TextColor="{StaticResource PrimaryTeal}"
+               HorizontalOptions="Center" />
+        <Frame>
+            <Button Text="Scan"
+                    Style="{StaticResource GradientButton}"
+                     WidthRequest="150"
+                    Command="{Binding PickAndClassifyImageCommand}"
+                    HorizontalOptions="Center" />
+        </Frame>
+        <Frame IsVisible="{Binding Result}">
+            <StackLayout Spacing="10">
+                <Label Text="{Binding Result.Classification}"
+                       FontSize="18"
+                       FontFamily="OpenSansSemibold" />
+                <Label Text="{Binding Result.Timestamp}"
+                       FontSize="16" />
+            </StackLayout>
+        </Frame>
+    </StackLayout>
+</ContentPage>

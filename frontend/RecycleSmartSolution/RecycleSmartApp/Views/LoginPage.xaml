@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RecycleSmartApp.Views.LoginPage"
+             BackgroundColor="{StaticResource BackgroundWhite}">
+    <ScrollView>
+        <StackLayout Padding="30" Spacing="20" VerticalOptions="CenterAndExpand">
+            <Image Source="logo.png" HeightRequest="100" HorizontalOptions="Center" />
+            <Label Text="Welcome to Recycle Smart"
+                   FontSize="24"
+                   FontFamily="OpenSansSemibold"
+                   TextColor="{StaticResource PrimaryTeal}"
+                   HorizontalOptions="Center" />
+            <Frame>
+                <Entry Placeholder="Email"
+                       PlaceholderColor="{StaticResource TextDark}"
+                       Text="{Binding Email}"
+                       Keyboard="Email" />
+            </Frame>
+            <Frame>
+                <Entry Placeholder="Password"
+                       PlaceholderColor="{StaticResource TextDark}"
+                       Text="{Binding Password}"
+                       IsPassword="True" />
+            </Frame>
+            <Button Text="Login"
+                    Padding="0"
+                    Style="{StaticResource GradientButton}"
+                    Command="{Binding LoginCommand}" />
+            <StackLayout Orientation="Horizontal" HorizontalOptions="Center" Spacing="10">
+                <Label Text="Don't have an account?" />
+                <Label Text="Register"
+                       TextColor="{StaticResource AccentCoral}">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding NavigateToRegisterCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </StackLayout>
+            <Label Text="Forgot Password?"
+                   TextColor="{StaticResource AccentCoral}"
+                   HorizontalOptions="Center">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding NavigateToPasswordResetCommand}" />
+                </Label.GestureRecognizers>
+            </Label>
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

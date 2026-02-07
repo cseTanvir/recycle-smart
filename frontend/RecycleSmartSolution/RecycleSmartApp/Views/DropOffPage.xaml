@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:RecycleSmartApp.ViewModels"
+             x:Class="RecycleSmartApp.Views.DropOffPage"
+             BackgroundColor="{StaticResource BackgroundWhite}"
+             Appearing="ContentPage_Appearing">
+    <ScrollView><StackLayout Padding="20" Spacing="20">
+        <Label Text="Drop-off Points"
+               FontSize="24"
+               FontFamily="OpenSansSemibold"
+               TextColor="{StaticResource PrimaryTeal}"
+               HorizontalOptions="Center" />
+        <CollectionView ItemsSource="{Binding DropOffPoints}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="5">
+                        <StackLayout Spacing="5">
+                            <Label Text="{Binding Name}"
+                                   FontSize="18"
+                                   FontFamily="OpenSansSemibold" />
+                            <Label Text="{Binding Address}"
+                                   FontSize="14" />
+                            <Label Text="{Binding Distance, StringFormat='{0:N2} km from your current Location.'}"
+                                   FontSize="14" />
+                            <Button Text="Navigate"
+                                    Style="{StaticResource GradientButton}"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type local:DropOffViewModel}}, Path=NavigateToPointCommand}"
+                                    CommandParameter="{Binding .}" />
+                        </StackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </StackLayout>
+        </ScrollView>
+</ContentPage>

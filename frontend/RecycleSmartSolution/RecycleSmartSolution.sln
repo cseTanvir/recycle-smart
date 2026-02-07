@@ -1,0 +1,27 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35818.85
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RecycleSmartApp", "RecycleSmartApp\RecycleSmartApp.csproj", "{CDDBB8AC-67B1-460F-BB58-471F841D6B40}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{CDDBB8AC-67B1-460F-BB58-471F841D6B40}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CDDBB8AC-67B1-460F-BB58-471F841D6B40}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CDDBB8AC-67B1-460F-BB58-471F841D6B40}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{CDDBB8AC-67B1-460F-BB58-471F841D6B40}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CDDBB8AC-67B1-460F-BB58-471F841D6B40}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CDDBB8AC-67B1-460F-BB58-471F841D6B40}.Release|Any CPU.Deploy.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {FEADD954-BF6C-477A-8E52-9E23C30ABEAF}
+	EndGlobalSection
+EndGlobal

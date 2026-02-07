@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:RecycleSmartApp.ViewModels"
+             xmlns:models="clr-namespace:RecycleSmartApp.Models"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:DataType="viewmodels:MainViewModel"
+             x:Class="RecycleSmartApp.Views.MainPage"
+             BackgroundColor="{StaticResource BackgroundWhite}"
+             Appearing="ContentPage_Appearing">
+    <ContentPage.Resources>
+        <Style TargetType="Button" BasedOn="{StaticResource GradientButton}" />
+        <toolkit:InvertedBoolConverter x:Key="InverseBoolConverter" />
+    </ContentPage.Resources>
+    <StackLayout Padding="20" Spacing="20">
+        <Label Text="Welcome to Recycle Smart"
+               FontSize="24"
+               FontFamily="OpenSansSemibold"
+               TextColor="{StaticResource PrimaryTeal}"
+               HorizontalOptions="Center" />
+        <Frame>
+            <Label Text="Use the tabs below to classify waste, find drop-off points, or view your history."
+                   FontSize="16"
+                   TextColor="{StaticResource TextDark}"
+                   HorizontalTextAlignment="Center" />
+        </Frame>
+
+        <Frame Margin="0,10,0,0">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Your Recycling Impact"
+                       FontSize="20"
+                       FontFamily="OpenSansSemibold"
+                       TextColor="{StaticResource PrimaryTeal}"
+                       HorizontalOptions="Center" />
+
+                <ActivityIndicator IsRunning="{Binding IsLoadingImpact}" IsVisible="{Binding IsLoadingImpact}" Color="{StaticResource AccentCoral}" HorizontalOptions="Center" />
+
+                <VerticalStackLayout IsVisible="{Binding IsLoadingImpact, Converter={StaticResource InverseBoolConverter}}">
+                    <Label Text="{Binding TotalRecycledWeight, StringFormat='Total Recycled: {0:N2} kg'}"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextDark}"
+                           HorizontalOptions="Center" />
+
+                    <!--<Label Text="Breakdown by Type:"
+                           FontSize="16"
+                           Margin="0,10,0,0" />
+
+                    <CollectionView ItemsSource="{Binding WasteTypeBreakdown}"
+                                    HeightRequest="{Binding WasteTypeBreakdown.Count, Converter={StaticResource CollectionViewHeightConverter}}"
+                                    VerticalOptions="Start"
+                                    SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:WasteTypeImpact">
+                                <StackLayout Orientation="Horizontal" Padding="5">
+                                    <Label Text="{Binding WasteType}"
+                                           FontSize="14"
+                                           HorizontalOptions="StartAndExpand" />
+                                    <Label Text="{Binding TotalWeight, StringFormat='{0:N2} kg'}"
+                                           FontSize="14"
+                                           HorizontalOptions="End" />
+                                </StackLayout>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                    <Label Text="No impact data available yet."
+                           IsVisible="{Binding WasteTypeBreakdown.Count, Converter={StaticResource IsZeroConverter}}"
+                           HorizontalOptions="Center"
+                           TextColor="{StaticResource TextDark}"
+                           FontSize="14"
+                           Margin="0,10,0,0" />-->
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </Frame>
+
+        <Button Text="Logout"
+                Command="{Binding LogoutCommand}"
+                HorizontalOptions="Center" />
+    </StackLayout>
+</ContentPage>
